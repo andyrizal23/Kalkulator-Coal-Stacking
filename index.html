@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Coal Stacking</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>Kalkulator Coal Stacking</h1>
+        </header>
+
+        <div class="input-group">
+            <label for="shift">Pilih Shift:</label>
+            <select id="shift">
+                <option value="malam">Shift Malam (00:00 - 08:00)</option>
+                <option value="pagi">Shift Pagi (08:00 - 16:00)</option>
+                <option value="sore">Shift Sore (16:00 - 00:00)</option>
+            </select>
+        </div>
+
+        <div id="input-sets-container">
+            <div class="input-set">
+                <div class="input-group">
+                    <label>Start:</label>
+                    <input type="text" class="start-time" required placeholder="Pilih waktu...">
+                </div>
+                <div class="input-group">
+                    <label>Stop:</label>
+                    <input type="text" class="stop-time" required placeholder="Pilih waktu...">
+                </div>
+                <div class="input-group">
+                    <label>Coal Flow:</label>
+                    <select class="coal-flow">
+                        <option value="280">280 T/H</option>
+                        <option value="250">250 T/H</option>
+                        <option value="200">200 T/H</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label for="delayChangeShift">Delay Change Shift:</label>
+            <input type="text" id="delayChangeShift" value="00:15">
+        </div>
+        
+        <div class="action-buttons">
+            <div class="button-group">
+                <button id="addSetBtn" class="btn btn-add">Tambah</button>
+                <button id="calculateTotalBtn" class="btn btn-calculate">Hasilkan</button>
+            </div>
+            <button id="resetBtn" class="btn btn-reset">Reset</button>
+        </div>
+        
+        <p id="error-message"></p>
+        
+        <div class="results-section" id="results-container" style="display: none;">
+            <div id="detailed-results-section">
+                 <h2>Rincian Per Set</h2>
+                 <div id="detailed-results-container"></div>
+            </div>
+
+            <h2>Hasil Total</h2>
+            <div class="input-group">
+                <label for="duration">Total Duration:</label>
+                <input type="text" id="duration" readonly placeholder="HH:MM">
+            </div>
+            <div class="input-group">
+                <label for="delay">Total Delay:</label>
+                <input type="text" id="delay" readonly placeholder="HH:MM">
+            </div>
+            <div class="input-group">
+                <label for="total">Total Stacking:</label>
+                <input type="text" id="total" readonly placeholder="0">
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="script.js"></script>
+</body>
+</html>
